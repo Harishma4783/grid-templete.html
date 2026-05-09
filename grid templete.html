@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CSS Grid Photo Gallery</title>
+
+    <style>
+
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6;
+            padding: 30px;
+        }
+
+        /* Heading */
+        h1 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #111827;
+        }
+
+        p {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        /* Gallery Grid */
+        .gallery {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            grid-template-rows: repeat(5, 200px);
+
+            gap: 15px;
+
+            grid-template-areas:
+                "img1 img1 img2 img3"
+                "img4 img5 img5 img3"
+                "img6 img7 img8 img8"
+                "img9 img10 img11 img12"
+                "img9 img10 img11 img12";
+        }
+
+        /* Gallery Items */
+        .item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        /* Images */
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        /* Overlay */
+        .overlay {
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background-color: rgba(0, 0, 0, 0.6);
+
+            color: white;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            opacity: 0;
+
+            transition: opacity 0.4s ease;
+
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* Hover Effects */
+        .item:hover img {
+            transform: scale(1.1);
+        }
+
+        .item:hover .overlay {
+            opacity: 1;
+        }
+
+        /* Grid Areas */
+        .img1 { grid-area: img1; }
+        .img2 { grid-area: img2; }
+        .img3 { grid-area: img3; }
+        .img4 { grid-area: img4; }
+        .img5 { grid-area: img5; }
+        .img6 { grid-area: img6; }
+        .img7 { grid-area: img7; }
+        .img8 { grid-area: img8; }
+        .img9 { grid-area: img9; }
+        .img10 { grid-area: img10; }
+        .img11 { grid-area: img11; }
+        .img12 { grid-area: img12; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+
+            .gallery {
+
+                grid-template-columns: repeat(2, 1fr);
+
+                grid-template-rows: auto;
+
+                grid-template-areas:
+                    "img1 img1"
+                    "img2 img3"
+                    "img4 img5"
+                    "img6 img7"
+                    "img8 img8"
+                    "img9 img10"
+                    "img11 img12";
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .gallery {
+
+                grid-template-columns: 1fr;
+
+                grid-template-areas:
+                    "img1"
+                    "img2"
+                    "img3"
+                    "img4"
+                    "img5"
+                    "img6"
+                    "img7"
+                    "img8"
+                    "img9"
+                    "img10"
+                    "img11"
+                    "img12";
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>CSS Grid Photo Gallery</h1>
+
+    <p>
+        This gallery uses CSS Grid with
+        <strong>grid-template-areas</strong>,
+        varied image sizes, and hover overlay effects.
+        It demonstrates advanced layout control and responsive design.
+    </p>
+
+    <!-- Gallery -->
+    <section class="gallery">
+
+        <!-- Image 1 -->
+        <article class="item img1">
+
+            <img src="https://picsum.photos/600/400?1"
+                 alt="Gallery Image 1">
+
+            <section class="overlay">
+                Nature
+            </section>
+
+        </article>
+
+        <!-- Image 2 -->
+        <article class="item img2">
+
+            <img src="https://picsum.photos/600/400?2"
+                 alt="Gallery Image 2">
+
+            <section class="overlay">
+                Mountains
+            </section>
+
+        </article>
+
+        <!-- Image 3 -->
+        <article class="item img3">
+
+            <img src="https://picsum.photos/600/800?3"
+                 alt="Gallery Image 3">
+
+            <section class="overlay">
+                Forest
+            </section>
+
+        </article>
+
+        <!-- Image 4 -->
+        <article class="item img4">
+
+            <img src="https://picsum.photos/600/400?4"
+                 alt="Gallery Image 4">
+
+            <section class="overlay">
+                Ocean
+            </section>
+
+        </article>
+
+        <!-- Image 5 -->
+        <article class="item img5">
+
+            <img src="https://picsum.photos/800/400?5"
+                 alt="Gallery Image 5">
+
+            <section class="overlay">
+                Sunset
+            </section>
+
+        </article>
+
+        <!-- Image 6 -->
+        <article class="item img6">
+
+            <img src="https://picsum.photos/600/400?6"
+                 alt="Gallery Image 6">
+
+            <section class="overlay">
+                Travel
+            </section>
+
+        </article>
+
+        <!-- Image 7 -->
+        <article class="item img7">
+
+            <img src="https://picsum.photos/600/400?7"
+                 alt="Gallery Image 7">
+
+            <section class="overlay">
+                City
+            </section>
+
+        </article>
+
+        <!-- Image 8 -->
+        <article class="item img8">
+
+            <img src="https://picsum.photos/800/400?8"
+                 alt="Gallery Image 8">
+
+            <section class="overlay">
+                Wildlife
+            </section>
+
+        </article>
+
+        <!-- Image 9 -->
+        <article class="item img9">
+
+            <img src="https://picsum.photos/600/800?9"
+                 alt="Gallery Image 9">
+
+            <section class="overlay">
+                Waterfall
+            </section>
+
+        </article>
+
+        <!-- Image 10 -->
+        <article class="item img10">
+
+            <img src="https://picsum.photos/600/800?10"
+                 alt="Gallery Image 10">
+
+            <section class="overlay">
+                Snow
+            </section>
+
+        </article>
+
+        <!-- Image 11 -->
+        <article class="item img11">
+
+            <img src="https://picsum.photos/600/800?11"
+                 alt="Gallery Image 11">
+
+            <section class="overlay">
+                Desert
+            </section>
+
+        </article>
+
+        <!-- Image 12 -->
+        <article class="item img12">
+
+            <img src="https://picsum.photos/600/800?12"
+                 alt="Gallery Image 12">
+
+            <section class="overlay">
+                Adventure
+            </section>
+
+        </article>
+
+    </section>
+
+</body>
+
+</html>
